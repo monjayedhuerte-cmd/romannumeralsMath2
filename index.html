@@ -1,612 +1,240 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roman Numerals | Interactive Math Module</title>
-<meta name="description" content="Interactive Roman Numerals lesson for Grade 2 learners working toward Grade 3-level mathematics.">
-<style>
-:root{
-  --navy:#17324d; --blue:#2d6cdf; --sky:#eaf3ff; --gold:#f4b942;
-  --cream:#fffaf0; --green:#2f9e72; --red:#d9534f; --ink:#203040;
-  --muted:#66788a; --white:#fff; --line:#dce5ee; --shadow:0 12px 35px rgba(26,52,77,.10);
-  --radius:18px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
-  color:var(--ink); background:#f4f7fb; line-height:1.55;
-}
-button,input{font:inherit}
-button{cursor:pointer}
-.topbar{
-  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);
-  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
-}
-.topbar-inner{max-width:1200px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
-.brand{font-weight:900;color:var(--navy);display:flex;align-items:center;gap:10px;white-space:nowrap}
-.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900}
-.progress-wrap{flex:1}
-.progress-label{font-size:.76rem;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:4px}
-.progress{height:8px;background:#e8eef5;border-radius:99px;overflow:hidden}
-.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:.35s}
-.menu{display:flex;gap:6px;overflow:auto}
-.menu button{border:0;background:transparent;color:var(--muted);padding:8px 10px;border-radius:10px;font-weight:700}
-.menu button:hover,.menu button.active{background:var(--sky);color:var(--blue)}
-.hero{
-  background:linear-gradient(135deg,#17324d 0%,#245a8d 55%,#2d6cdf 100%);color:white;
-  padding:58px 20px 52px;position:relative;overflow:hidden;
-}
-.hero:after{content:"I  V  X  L  C  D  M";position:absolute;right:-40px;bottom:-35px;font-size:8rem;font-weight:900;opacity:.07;letter-spacing:10px;transform:rotate(-8deg)}
-.hero-inner{max-width:1200px;margin:auto;position:relative;z-index:1}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);padding:7px 12px;border-radius:99px;font-size:.8rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-h1{font-size:clamp(2.2rem,5vw,4.6rem);line-height:1.03;margin:18px 0 16px;max-width:850px}
-.hero p{max-width:760px;font-size:1.08rem;color:#e6f0fb}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:800;transition:.2s;box-shadow:0 5px 15px rgba(0,0,0,.08)}
-.btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--gold);color:#382500}.btn-light{background:#fff;color:var(--navy)}
-.btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
-.container{max-width:1200px;margin:auto;padding:28px 20px 70px}
-.lesson-nav{
-  display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:-25px 0 30px;position:relative;z-index:5
-}
-.step{
-  border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 8px;text-align:center;
-  box-shadow:var(--shadow);font-size:.78rem;font-weight:900;color:var(--muted)
-}
-.step small{display:block;font-size:.68rem;margin-top:2px;font-weight:600}
-.step.done{color:var(--green);border-color:#bce5d5}.step.current{color:var(--blue);border-color:#bcd3fb;box-shadow:0 10px 28px rgba(45,108,223,.16)}
-.section{display:none}.section.active{display:block;animation:fade .25s ease}
-@keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
-.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
-.kicker{color:var(--blue);font-weight:900;text-transform:uppercase;font-size:.76rem;letter-spacing:.07em}
-h2{font-size:clamp(1.6rem,3vw,2.4rem);margin:6px 0 10px;color:var(--navy)}
-h3{margin:4px 0 8px;color:var(--navy)}
-.lead{color:var(--muted);max-width:780px}
-.target{display:flex;gap:12px;align-items:flex-start;padding:13px;background:#f8fbff;border-radius:12px;margin:8px 0}
-.target b{color:var(--blue)}
-.symbol-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;margin-top:16px}
-.symbol{background:var(--cream);border:1px solid #f0dfb6;border-radius:14px;text-align:center;padding:14px 8px}
-.symbol strong{display:block;font-size:1.55rem;color:#8b5d00}.symbol span{font-weight:800;font-size:.82rem}
-.rule-list{display:grid;gap:10px}
-.rule{display:flex;gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px}
-.num{min-width:30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900}
-.example{background:#f7fbff;border-left:4px solid var(--blue);padding:14px 16px;border-radius:0 12px 12px 0;margin:10px 0}
-.roman{font-family:Georgia,serif;font-weight:900;letter-spacing:.08em;color:var(--navy)}
-.big-roman{font-size:2.8rem;text-align:center;margin:12px 0}
-.notice{padding:13px 15px;background:#fff8e6;border:1px solid #f2d58d;border-radius:12px}
-.tip{padding:13px 15px;background:#edf9f4;border:1px solid #bce5d5;border-radius:12px}
-.activity{border:2px solid #e4ebf3;border-radius:16px;padding:18px;background:#fbfdff}
-.answer-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:12px}
-.answer-row input{width:150px;border:2px solid #d5e0ea;border-radius:10px;padding:10px 12px;outline:none}
-.answer-row input:focus{border-color:var(--blue)}
-.feedback{margin-top:10px;font-weight:800;min-height:24px}
-.correct{color:var(--green)}.incorrect{color:var(--red)}
-.choice-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
-.choice{padding:13px;border:2px solid var(--line);background:#fff;border-radius:12px;font-weight:900}
-.choice:hover{border-color:#aac7ef;background:#f4f8ff}.choice.selected{border-color:var(--blue);background:var(--sky)}
-.drag-note{font-size:.88rem;color:var(--muted)}
-.game-board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.tile{min-height:80px;border:2px solid #dce5ee;border-radius:14px;background:#fff;display:grid;place-items:center;text-align:center;padding:10px;font-weight:900}
-.tile[data-kind="roman"]{font-family:Georgia,serif;font-size:1.4rem}.tile[data-kind="arabic"]{font-size:1.25rem}
-.tile.matched{border-color:#9ed6bf;background:#edf9f4;color:#247a58}
-.tile.wrong{animation:shake .25s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.think-q{padding:16px;border-radius:13px;background:#f8f9fb;margin:10px 0}
-textarea{width:100%;min-height:100px;border:2px solid #d8e2eb;border-radius:12px;padding:12px;resize:vertical}
-.score{
-  display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px;
-  background:linear-gradient(135deg,#edf9f4,#f5f9ff);border:1px solid #cfe5dc;border-radius:16px
-}
-.score-number{font-size:2.5rem;font-weight:950;color:var(--navy)}
-.master-card{text-align:center;padding:36px}
-.badge{width:88px;height:88px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin:0 auto 15px;font-size:2.4rem;box-shadow:0 10px 25px rgba(244,185,66,.25)}
-table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left}th{color:var(--navy);background:#f7f9fc}
-.footer{margin-top:30px;color:var(--muted);font-size:.82rem;text-align:center}
-.nextbar{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
-.nextbar .btn{box-shadow:none}
-@media(max-width:900px){
-  .lesson-nav{grid-template-columns:repeat(4,1fr)}
-  .span-8,.span-6,.span-4{grid-column:span 12}
-  .symbol-grid{grid-template-columns:repeat(4,1fr)}
-}
-@media(max-width:620px){
-  .menu{display:none}.topbar-inner{padding:10px 12px}.container{padding:20px 12px 50px}
-  .lesson-nav{grid-template-columns:repeat(2,1fr)}
-  .symbol-grid{grid-template-columns:repeat(2,1fr)}
-  .choice-grid,.game-board{grid-template-columns:repeat(2,1fr)}
-  .hero{padding:42px 15px}.hero-inner{padding:0 5px}
-  .nextbar{flex-direction:column}.nextbar .btn{width:100%}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roman Numerals Explorer | Grade 2 → Grade 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand"><div class="brand-mark">RN</div><span>Math Learning Hub</span></div>
+  <div id="confetti"></div>
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-orb">Ⅹ</div>
+      <div>
+        <strong>Roman Numerals</strong>
+        <span>Explorer Lab</span>
+      </div>
+    </div>
     <div class="progress-wrap">
-      <div class="progress-label"><span id="progressText">Learn • 1 of 7</span><span id="scoreTop">0 points</span></div>
+      <div class="progress-label"><span id="stageName">Learn</span><b id="progressText">0%</b></div>
       <div class="progress"><span id="progressBar"></span></div>
     </div>
-    <div class="menu">
-      <button onclick="go(0)">Learn</button><button onclick="go(1)">Explore</button>
-      <button onclick="go(2)">Practice</button><button onclick="go(3)">Play</button>
-      <button onclick="go(4)">Think</button><button onclick="go(5)">Check</button><button onclick="go(6)">Master</button>
-    </div>
-  </div>
-</header>
+    <button class="sound-btn" id="soundBtn" aria-label="Toggle sound">🔊</button>
+  </header>
 
-<section class="hero">
-  <div class="hero-inner">
-    <span class="eyebrow">Interactive Mathematics Module • Grade 2 → Grade 3</span>
-    <h1>Roman Numerals</h1>
-    <p>Read them. Build them. Convert them. Explain them. Use them.</p>
-    <p>This module gives young learners a scaffolded path from the seven basic symbols to reading and writing Roman numerals, converting between Roman and Hindu-Arabic numerals, and applying the skill to clocks, years, and real-world displays.</p>
-    <div class="hero-actions">
-      <button class="btn btn-primary" onclick="go(0)">Start the Lesson</button>
-      <button class="btn btn-outline" onclick="go(3)">Jump to the Game</button>
-    </div>
-  </div>
-</section>
+  <main>
+    <section class="hero panel active" data-stage="0">
+      <div class="hero-copy">
+        <div class="eyebrow">MISSION 01 • YOUR ADVENTURE STARTS HERE</div>
+        <h1>Unlock the <span>Roman Code</span></h1>
+        <p class="lead">A Roman numeral is not just a strange-looking number. It is a <b>code</b>. Your mission is to discover the symbols, learn their rules, and become a Roman Numeral Master.</p>
+        <div class="target-card">
+          <div class="target-icon">🎯</div>
+          <div>
+            <b>Today I can...</b>
+            <p>read and write Roman numerals, change them into Hindu-Arabic numerals, and change Hindu-Arabic numerals back into Roman numerals.</p>
+          </div>
+        </div>
+        <button class="primary-btn" data-next>🚀 Start Exploring</button>
+      </div>
+      <div class="hero-art">
+        <div class="sun-dial">
+          <div class="dial-center"></div>
+          <div class="dial-hand"></div>
+          <span class="r r1">I</span><span class="r r2">II</span><span class="r r3">III</span>
+          <span class="r r4">IV</span><span class="r r5">V</span><span class="r r6">VI</span>
+          <span class="r r7">VII</span><span class="r r8">VIII</span><span class="r r9">IX</span>
+          <span class="r r10">X</span><span class="r r11">XI</span><span class="r r12">XII</span>
+        </div>
+        <div class="floating-chip chip-a">I = 1</div>
+        <div class="floating-chip chip-b">V = 5</div>
+        <div class="floating-chip chip-c">X = 10</div>
+      </div>
+    </section>
 
-<main class="container">
-  <nav class="lesson-nav" aria-label="Lesson sequence">
-    <button class="step current" onclick="go(0)">1. LEARN<small>Build the idea</small></button>
-    <button class="step" onclick="go(1)">2. EXPLORE<small>Notice patterns</small></button>
-    <button class="step" onclick="go(2)">3. PRACTICE<small>Guided work</small></button>
-    <button class="step" onclick="go(3)">4. PLAY<small>Match & solve</small></button>
-    <button class="step" onclick="go(4)">5. THINK<small>Explain</small></button>
-    <button class="step" onclick="go(5)">6. CHECK<small>Show mastery</small></button>
-    <button class="step" onclick="go(6)">7. MASTER<small>Challenge</small></button>
+    <section class="panel" data-stage="1">
+      <div class="section-heading">
+        <span class="stage-pill">LEARN</span>
+        <h2>Meet the Roman Symbols</h2>
+        <p>Tap a symbol. Watch it grow, then discover its value.</p>
+      </div>
+      <div class="symbol-grid" id="symbolGrid"></div>
+      <div class="coach-note"><span>💡</span><div><b>Explorer Tip:</b> Say the symbol and its value aloud. Your brain remembers better when you see, say, and do.</div></div>
+      <button class="primary-btn" data-next>I know the symbols →</button>
+    </section>
+
+    <section class="panel" data-stage="2">
+      <div class="section-heading">
+        <span class="stage-pill">EXPLORE</span>
+        <h2>Build a Roman Number</h2>
+        <p>Drag the Roman pieces into the treasure chest. Start with the largest value and move down.</p>
+      </div>
+      <div class="build-area">
+        <div class="build-pieces" id="buildPieces"></div>
+        <div class="treasure" id="treasure">
+          <div class="treasure-lid">TREASURE CHEST</div>
+          <div class="chest-content" id="chestContent">Drop symbols here</div>
+        </div>
+      </div>
+      <div class="explore-result">
+        <span>Your code:</span><strong id="builtRoman">—</strong><span>=</span><strong id="builtValue">0</strong>
+      </div>
+      <div class="mini-rule">
+        <b>Discovery:</b> When a smaller symbol comes before a larger one, it can mean subtraction.
+        Example: <strong>IV = 5 − 1 = 4</strong>.
+      </div>
+      <button class="primary-btn" data-next>Continue the adventure →</button>
+    </section>
+
+    <section class="panel" data-stage="3">
+      <div class="section-heading">
+        <span class="stage-pill">PRACTICE</span>
+        <h2>Decode the Roman Message</h2>
+        <p>Convert each Roman numeral into a Hindu-Arabic numeral. Show your thinking!</p>
+      </div>
+      <div class="practice-card">
+        <div class="practice-number" id="practiceRoman">XIV</div>
+        <div class="thinking-line">
+          <span id="practiceHint">Think: Is each symbol added, or does one symbol subtract?</span>
+        </div>
+        <div class="answer-row">
+          <input id="practiceInput" type="number" min="0" placeholder="?">
+          <button class="check-btn" id="practiceCheck">Check</button>
+        </div>
+        <div class="feedback" id="practiceFeedback"></div>
+        <button class="ghost-btn" id="practiceNext">Next challenge</button>
+      </div>
+      <div class="strategy-box">
+        <b>My strategy:</b>
+        <span>1. Look at each symbol.</span><span>2. Compare neighbors.</span><span>3. Add or subtract.</span><span>4. Check the total.</span>
+      </div>
+    </section>
+
+    <section class="panel" data-stage="4">
+      <div class="section-heading">
+        <span class="stage-pill">PLAY</span>
+        <h2>Roman Race!</h2>
+        <p>Choose the correct answer before the clock runs out. Every correct answer earns a star.</p>
+      </div>
+      <div class="game-hud">
+        <div>⭐ <b id="gameScore">0</b></div>
+        <div>⏱️ <b id="gameTime">30</b></div>
+        <div>🔥 <b id="streak">0</b> streak</div>
+      </div>
+      <div class="game-card">
+        <div class="game-question" id="gameQuestion">What is VII?</div>
+        <div class="choice-grid" id="choiceGrid"></div>
+        <div class="game-feedback" id="gameFeedback"></div>
+      </div>
+      <button class="primary-btn" id="startGame">Start Roman Race</button>
+    </section>
+
+    <section class="panel" data-stage="5">
+      <div class="section-heading">
+        <span class="stage-pill">THINK</span>
+        <h2>Think Like a Mathematician</h2>
+        <p>Roman numerals have rules. Can you explain why an answer is correct?</p>
+      </div>
+      <div class="think-grid">
+        <article class="think-card">
+          <div class="think-icon">🔍</div>
+          <h3>Compare</h3>
+          <p>Which is greater? <b>XL</b> or <b>XXX</b>?</p>
+          <div class="think-options" data-answer="XL"><button>XL</button><button>XXX</button></div>
+          <small class="think-feedback"></small>
+        </article>
+        <article class="think-card">
+          <div class="think-icon">🧠</div>
+          <h3>Explain</h3>
+          <p>Why is <b>IX</b> equal to 9?</p>
+          <div class="think-options" data-answer="subtract"><button data-value="add">5 + 1 + 1 + 1 + 1</button><button data-value="subtract">10 − 1</button></div>
+          <small class="think-feedback"></small>
+        </article>
+        <article class="think-card">
+          <div class="think-icon">🛠️</div>
+          <h3>Construct</h3>
+          <p>Which is the correct Roman numeral for 40?</p>
+          <div class="think-options" data-answer="XL"><button>XXXX</button><button>XL</button></div>
+          <small class="think-feedback"></small>
+        </article>
+      </div>
+      <div class="voice-frame">🗣️ <b>Explain it to a friend:</b> “I know this is correct because...”</div>
+      <button class="primary-btn" data-next>I'm ready to be checked →</button>
+    </section>
+
+    <section class="panel" data-stage="6">
+      <div class="section-heading">
+        <span class="stage-pill">CHECK</span>
+        <h2>Mission Checkpoint</h2>
+        <p>Show what you can do independently. No peeking at the answer key!</p>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-top"><span id="quizCount">Question 1 of 6</span><span id="quizPoints">0 points</span></div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div id="quizArea"></div>
+        <div class="feedback" id="quizFeedback"></div>
+        <button class="primary-btn" id="quizNext">Check Answer</button>
+      </div>
+    </section>
+
+    <section class="panel" data-stage="7">
+      <div class="mastery">
+        <div class="crown">👑</div>
+        <span class="stage-pill">MASTER</span>
+        <h2>Roman Numeral Master Lab</h2>
+        <p>You reached the final room. Solve the challenge, then reflect on your learning.</p>
+        <div class="master-grid">
+          <div class="master-card">
+            <span class="master-label">CHALLENGE A</span>
+            <b>MCMXLIV</b>
+            <input id="masterA" placeholder="Hindu-Arabic">
+            <button class="check-btn" data-master="A">Unlock</button>
+            <small id="masterFeedbackA"></small>
+          </div>
+          <div class="master-card">
+            <span class="master-label">CHALLENGE B</span>
+            <b>2,484</b>
+            <input id="masterB" placeholder="Roman numeral">
+            <button class="check-btn" data-master="B">Unlock</button>
+            <small id="masterFeedbackB"></small>
+          </div>
+          <div class="master-card">
+            <span class="master-label">CHALLENGE C</span>
+            <b>Why no zero?</b>
+            <textarea id="masterC" placeholder="Write your idea in your own words..."></textarea>
+            <button class="check-btn" data-master="C">Save reflection</button>
+            <small id="masterFeedbackC"></small>
+          </div>
+        </div>
+        <div class="certificate" id="certificate">
+          <div class="cert-seal">✓</div>
+          <h3>EXPLORER CERTIFIED</h3>
+          <p>You completed the Roman Numerals Explorer Lab.</p>
+          <button class="primary-btn" id="celebrate">Celebrate My Learning 🎉</button>
+        </div>
+        <button class="ghost-btn" id="restart">Restart Adventure</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-go="0">🚀<span>Start</span></button>
+    <button class="nav-btn" data-go="1">📚<span>Learn</span></button>
+    <button class="nav-btn" data-go="2">🧭<span>Explore</span></button>
+    <button class="nav-btn" data-go="3">✏️<span>Practice</span></button>
+    <button class="nav-btn" data-go="4">🎮<span>Play</span></button>
+    <button class="nav-btn" data-go="5">💭<span>Think</span></button>
+    <button class="nav-btn" data-go="6">✅<span>Check</span></button>
+    <button class="nav-btn" data-go="7">👑<span>Master</span></button>
   </nav>
 
-  <!-- LEARN -->
-  <section class="section active" id="s0">
-    <div class="grid">
-      <div class="card span-8">
-        <div class="kicker">Learning Targets</div>
-        <h2>What I should be able to do</h2>
-        <p class="lead">The targets below are based on the lesson targets shown in the learner's textbook, expanded into observable student-friendly outcomes.</p>
-        <div class="target"><b>01</b><div><strong>Read</strong> common Roman numerals accurately.</div></div>
-        <div class="target"><b>02</b><div><strong>Write</strong> Roman numerals using the standard rules.</div></div>
-        <div class="target"><b>03</b><div><strong>Convert</strong> Roman numerals to Hindu-Arabic numerals.</div></div>
-        <div class="target"><b>04</b><div><strong>Convert</strong> Hindu-Arabic numerals to Roman numerals.</div></div>
-        <div class="target"><b>05</b><div><strong>Apply</strong> Roman numerals in familiar contexts such as clocks, years, and labels.</div></div>
-        <div class="target"><b>06</b><div><strong>Explain</strong> why symbols are added or subtracted in a Roman numeral.</div></div>
-      </div>
-
-      <div class="card span-4">
-        <div class="kicker">Grade 2 → Grade 3 Bridge</div>
-        <h3>How this module supports your learners</h3>
-        <p>Because the learners are Grade 2 but working with Grade 3-level content, the module deliberately moves from <strong>visual → concrete → symbolic → abstract</strong>.</p>
-        <div class="tip"><strong>Teacher principle:</strong> Do not begin with six rules to memorize. Let learners discover the value of symbols and the add/subtract pattern first.</div>
-      </div>
-
-      <div class="card span-12">
-        <div class="kicker">The Seven Symbols</div>
-        <h2>Meet the Roman Numerals</h2>
-        <div class="symbol-grid">
-          <div class="symbol"><strong>I</strong><span>1 • one</span></div>
-          <div class="symbol"><strong>V</strong><span>5 • five</span></div>
-          <div class="symbol"><strong>X</strong><span>10 • ten</span></div>
-          <div class="symbol"><strong>L</strong><span>50 • fifty</span></div>
-          <div class="symbol"><strong>C</strong><span>100 • one hundred</span></div>
-          <div class="symbol"><strong>D</strong><span>500 • five hundred</span></div>
-          <div class="symbol"><strong>M</strong><span>1,000 • one thousand</span></div>
-        </div>
-        <div class="notice" style="margin-top:16px"><strong>Remember:</strong> In the standard system taught here, Roman numerals represent whole numbers, but there is no standard Roman numeral symbol for zero.</div>
-      </div>
-
-      <div class="card span-6">
-        <div class="kicker">Rule 1–2</div>
-        <h3>Repeating and non-repeating symbols</h3>
-        <div class="rule-list">
-          <div class="rule"><span class="num">1</span><div><strong>I, X, C, and M</strong> may be repeated at most three times in a row.<br><span class="roman">III = 3</span> • <span class="roman">XXX = 30</span> • <span class="roman">CCC = 300</span></div></div>
-          <div class="rule"><span class="num">2</span><div><strong>V, L, and D</strong> are not repeated in standard notation.</div></div>
-        </div>
-      </div>
-
-      <div class="card span-6">
-        <div class="kicker">Rule 3–4</div>
-        <h3>Add or subtract?</h3>
-        <div class="rule-list">
-          <div class="rule"><span class="num">3</span><div>If a smaller-value symbol comes after a larger one, <strong>add</strong>.<br><span class="roman">VI = 5 + 1 = 6</span></div></div>
-          <div class="rule"><span class="num">4</span><div>If a smaller-value symbol comes before a larger one in a standard subtractive pair, <strong>subtract</strong>.<br><span class="roman">IX = 10 − 1 = 9</span></div></div>
-        </div>
-      </div>
-
-      <div class="card span-6">
-        <div class="kicker">Rule 5</div>
-        <h3>Build by place value</h3>
-        <p>Write each digit using its matching Roman-symbol group.</p>
-        <div class="example">
-          <strong>38</strong> = 30 + 8 = <span class="roman">XXX + VIII</span> = <span class="roman">XXXVIII</span>
-        </div>
-        <div class="example">
-          <strong>674</strong> = 600 + 70 + 4 = <span class="roman">DC + LXX + IV</span> = <span class="roman">DCLXXIV</span>
-        </div>
-      </div>
-
-      <div class="card span-6">
-        <div class="kicker">Rule 6 • Extension</div>
-        <h3>The vinculum</h3>
-        <p>A bar placed above a Roman numeral multiplies its value by <strong>1,000</strong>.</p>
-        <div class="example"><span class="roman">IV</span> with a bar = 4 × 1,000 = <strong>4,000</strong></div>
-        <p class="lead" style="font-size:.88rem">For this Grade 2 → Grade 3 bridge, treat the vinculum as enrichment. Focus mastery first on common numerals through 3,999.</p>
-      </div>
-
-      <div class="card span-12">
-        <div class="kicker">Worked Examples</div>
-        <h2>See the thinking</h2>
-        <div class="grid">
-          <div class="card span-6" style="box-shadow:none;background:#f9fbfd">
-            <h3>Roman → Hindu-Arabic</h3>
-            <p><span class="roman">MCMXLIV</span></p>
-            <p>1,000 + (1,000 − 100) + (50 − 10) + (5 − 1)</p>
-            <p><strong>= 1,944</strong></p>
-          </div>
-          <div class="card span-6" style="box-shadow:none;background:#f9fbfd">
-            <h3>Hindu-Arabic → Roman</h3>
-            <p><strong>2,484</strong></p>
-            <p>2,000 + 400 + 80 + 4</p>
-            <p><span class="roman">MM + CD + LXXX + IV</span></p>
-            <p><strong>= MMCDLXXXIV</strong></p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="nextbar"><span></span><button class="btn btn-primary" onclick="go(1)">Explore the patterns →</button></div>
-  </section>
-
-  <!-- EXPLORE -->
-  <section class="section" id="s1">
-    <div class="grid">
-      <div class="card span-8">
-        <div class="kicker">Explore</div>
-        <h2>What do you notice?</h2>
-        <p class="lead">Click each Roman numeral to reveal how it is built. Encourage learners to verbalize the pattern before teaching the formal rule.</p>
-        <div id="exploreExamples"></div>
-      </div>
-      <div class="card span-4">
-        <div class="kicker">Teacher Prompt</div>
-        <h3>Talk, don't just tell.</h3>
-        <p>Ask:</p>
-        <ul>
-          <li>Which symbol has the greatest value?</li>
-          <li>When do we add?</li>
-          <li>When do we subtract?</li>
-          <li>Why is <span class="roman">IX</span> not 11?</li>
-          <li>Why is <span class="roman">VI</span> 6?</li>
-        </ul>
-        <div class="tip"><strong>Language frame:</strong> “I know it is ___ because ___ comes before/after ___, so I subtract/add.”</div>
-      </div>
-      <div class="card span-12">
-        <div class="kicker">Real-World Connection</div>
-        <h2>Roman numerals outside the worksheet</h2>
-        <div class="grid">
-          <div class="activity span-4"><h3>Clock</h3><p>Many traditional clock faces label hours with Roman numerals.</p><p class="big-roman roman">XII</p><p>What number is XII?</p></div>
-          <div class="activity span-4"><h3>Years & dates</h3><p>Roman numerals may appear in titles, events, or publication dates.</p><p class="big-roman roman">MMXXVI</p><p>Read this year.</p></div>
-          <div class="activity span-4"><h3>Buildings & monuments</h3><p>Roman numerals are sometimes used on architecture, inscriptions, and commemorative markers.</p><p class="big-roman roman">MCM</p><p>What year/value does it represent?</p></div>
-        </div>
-      </div>
-      <div class="card span-12">
-        <div class="kicker">Look Closer</div>
-        <h2>Questions worth discussing</h2>
-        <ol>
-          <li>What are the different uses of Roman numerals today?</li>
-          <li>What is the greatest standard Roman numeral that can be written without a vinculum?</li>
-          <li>Why do you think there is no standard Roman numeral symbol for zero?</li>
-        </ol>
-        <p class="lead">For young learners, accept reasonable explanations and distinguish between a mathematical convention and a historical fact.</p>
-      </div>
-    </div>
-    <div class="nextbar"><button class="btn" onclick="go(0)">← Back</button><button class="btn btn-primary" onclick="go(2)">Practice together →</button></div>
-  </section>
-
-  <!-- PRACTICE -->
-  <section class="section" id="s2">
-    <div class="grid">
-      <div class="card span-6">
-        <div class="kicker">Practice 1</div>
-        <h2>Roman → Number</h2>
-        <p>Type the Hindu-Arabic numeral.</p>
-        <div id="p1"></div>
-      </div>
-      <div class="card span-6">
-        <div class="kicker">Practice 2</div>
-        <h2>Number → Roman</h2>
-        <p>Type the standard Roman numeral.</p>
-        <div id="p2"></div>
-      </div>
-      <div class="card span-12">
-        <div class="kicker">Practice 3</div>
-        <h2>Which rule?</h2>
-        <div class="activity">
-          <p>For <span class="roman">XL</span>, what is happening?</p>
-          <div class="choice-grid" id="ruleChoices">
-            <button class="choice" onclick="chooseRule(this,false)">Add 10 to 50</button>
-            <button class="choice" onclick="chooseRule(this,true)">Subtract 10 from 50</button>
-            <button class="choice" onclick="chooseRule(this,false)">Repeat L twice</button>
-            <button class="choice" onclick="chooseRule(this,false)">Multiply by 10</button>
-          </div>
-          <div id="ruleFeedback" class="feedback"></div>
-        </div>
-      </div>
-    </div>
-    <div class="nextbar"><button class="btn" onclick="go(1)">← Back</button><button class="btn btn-primary" onclick="go(3)">Play the matching game →</button></div>
-  </section>
-
-  <!-- PLAY -->
-  <section class="section" id="s3">
-    <div class="grid">
-      <div class="card span-8">
-        <div class="kicker">Play • Match Quest</div>
-        <h2>Find the pairs</h2>
-        <p class="lead">Click a Roman numeral and then its matching value. The goal is to build automatic recognition without removing the need to explain the reasoning.</p>
-        <div class="game-board" id="gameBoard"></div>
-        <div class="feedback" id="gameFeedback"></div>
-      </div>
-      <div class="card span-4">
-        <div class="kicker">Teacher Move</div>
-        <h3>Make the game mathematical</h3>
-        <p>After a pair is found, ask the learner to explain it:</p>
-        <div class="example"><span class="roman">XL</span> → 40<br><strong>“Why?”</strong><br>10 comes before 50, so 10 is subtracted from 50.</div>
-        <button class="btn" onclick="newGame()">New Game</button>
-      </div>
-    </div>
-    <div class="nextbar"><button class="btn" onclick="go(2)">← Back</button><button class="btn btn-primary" onclick="go(4)">Think like a mathematician →</button></div>
-  </section>
-
-  <!-- THINK -->
-  <section class="section" id="s4">
-    <div class="grid">
-      <div class="card span-8">
-        <div class="kicker">Think</div>
-        <h2>Explain, justify, compare</h2>
-        <p class="lead">These questions move the learner beyond memorization toward reasoning and mathematical communication.</p>
-        <div class="think-q"><strong>1.</strong> Which is greater: <span class="roman">XIV</span> or <span class="roman">XVI</span>? How do you know?</div>
-        <div class="think-q"><strong>2.</strong> Why is <span class="roman">IX</span> 9 but <span class="roman">XI</span> 11?</div>
-        <div class="think-q"><strong>3.</strong> A learner writes 49 as <span class="roman">XXXXIX</span>. What is a standard form we teach today? Explain the change.</div>
-        <div class="think-q"><strong>4.</strong> A clock shows <span class="roman">XII</span>. What number is this? How did you recognize it?</div>
-        <div class="think-q"><strong>5.</strong> Why can <span class="roman">III</span> be written with three I's, but V is not normally repeated?</div>
-      </div>
-      <div class="card span-4">
-        <div class="kicker">Reflection</div>
-        <h3>Finish the sentence</h3>
-        <p>“When I see a smaller Roman symbol before a larger one, I…”</p>
-        <textarea id="reflection" placeholder="Type your mathematical explanation here..."></textarea>
-        <button class="btn btn-primary" style="margin-top:10px" onclick="saveReflection()">Save reflection</button>
-        <div id="reflectionFeedback" class="feedback"></div>
-      </div>
-    </div>
-    <div class="nextbar"><button class="btn" onclick="go(3)">← Back</button><button class="btn btn-primary" onclick="go(5)">Take the check →</button></div>
-  </section>
-
-  <!-- CHECK -->
-  <section class="section" id="s5">
-    <div class="grid">
-      <div class="card span-8">
-        <div class="kicker">Check</div>
-        <h2>Show what you know</h2>
-        <p class="lead">This short formative assessment samples the two core conversion targets plus rule recognition and application.</p>
-        <div id="checkQuestions"></div>
-        <button class="btn btn-primary" onclick="submitCheck()">Submit Check</button>
-        <div id="checkResult" class="feedback"></div>
-      </div>
-      <div class="card span-4">
-        <div class="kicker">Success Criteria</div>
-        <ul>
-          <li>I can identify I, V, X, L, C, D, and M.</li>
-          <li>I can read common Roman numerals.</li>
-          <li>I can convert in both directions.</li>
-          <li>I can explain addition and subtraction.</li>
-          <li>I can use Roman numerals in real situations.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="nextbar"><button class="btn" onclick="go(4)">← Back</button><button class="btn btn-primary" onclick="go(6)">Go to Mastery →</button></div>
-  </section>
-
-  <!-- MASTER -->
-  <section class="section" id="s6">
-    <div class="grid">
-      <div class="card span-12 master-card">
-        <div class="badge">★</div>
-        <div class="kicker">Master</div>
-        <h2>Roman Numeral Mastery</h2>
-        <p class="lead" style="margin:auto">Mastery means you can convert accurately <em>and</em> explain the rule that makes your answer work.</p>
-        <div class="score" style="max-width:620px;margin:22px auto">
-          <div><div class="kicker">Module Score</div><div class="score-number" id="finalScore">0</div></div>
-          <div><strong id="masterMessage">Complete the activities to unlock your mastery result.</strong></div>
-        </div>
-      </div>
-      <div class="card span-6">
-        <div class="kicker">Master Challenge A</div>
-        <h3>Decode the museum label</h3>
-        <p>A historical display is labeled <span class="roman">MCMLXXXIV</span>. What year/value is represented?</p>
-        <div class="answer-row"><input id="masterA" placeholder="Your answer"><button class="btn btn-primary" onclick="checkMasterA()">Check</button></div>
-        <div id="masterAF" class="feedback"></div>
-      </div>
-      <div class="card span-6">
-        <div class="kicker">Master Challenge B</div>
-        <h3>Build the number</h3>
-        <p>Write <strong>2,749</strong> in standard Roman numerals.</p>
-        <div class="answer-row"><input id="masterB" placeholder="Roman numeral"><button class="btn btn-primary" onclick="checkMasterB()">Check</button></div>
-        <div id="masterBF" class="feedback"></div>
-      </div>
-      <div class="card span-12">
-        <div class="kicker">Teacher Extension</div>
-        <h2>Suggested classroom transfer</h2>
-        <table>
-          <thead><tr><th>Activity</th><th>Purpose</th><th>Evidence of learning</th></tr></thead>
-          <tbody>
-            <tr><td>Roman numeral clock hunt</td><td>Connect symbols to time</td><td>Learner reads and records XII, III, VI, IX and other labels.</td></tr>
-            <tr><td>Year detective</td><td>Apply conversion to dates</td><td>Learner converts a displayed year and explains place-value groups.</td></tr>
-            <tr><td>Human numeral line</td><td>Develop magnitude sense</td><td>Learners arrange symbol/value cards and justify their order.</td></tr>
-            <tr><td>Spot the mistake</td><td>Develop reasoning</td><td>Learner corrects a non-standard form and states the relevant rule.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <div class="nextbar"><button class="btn" onclick="go(5)">← Back to Check</button><button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</button></div>
-  </section>
-
-  <div class="footer">Designed as a scaffolded interactive module: Learn → Explore → Practice → Play → Think → Check → Master.</div>
-</main>
-
-<script>
-const state={step:0,points:0,gameMatches:0};
-const names=["Learn","Explore","Practice","Play","Think","Check","Master"];
-
-function go(n){
-  state.step=n;
-  document.querySelectorAll(".section").forEach((s,i)=>s.classList.toggle("active",i===n));
-  document.querySelectorAll(".step").forEach((s,i)=>{
-    s.classList.toggle("current",i===n); s.classList.toggle("done",i<n);
-  });
-  document.getElementById("progressBar").style.width=((n+1)/7*100)+"%";
-  document.getElementById("progressText").textContent=names[n]+" • "+(n+1)+" of 7";
-  window.scrollTo({top:document.querySelector(".lesson-nav").offsetTop-75,behavior:"smooth"});
-  updateScore();
-}
-function addPoints(p){state.points+=p;updateScore()}
-function updateScore(){
-  document.getElementById("scoreTop").textContent=state.points+" points";
-  document.getElementById("finalScore").textContent=state.points+" pts";
-  document.getElementById("masterMessage").textContent=state.points>=45?"Excellent! You are ready to apply Roman numerals independently.":state.points>=25?"Good progress! Review any missed items, then try the Master Challenges.":"Keep practicing. Use the examples and explain your thinking aloud.";
-}
-
-function romanToInt(s){
-  const v={I:1,V:5,X:10,L:50,C:100,D:500,M:1000}; let total=0;
-  s=s.toUpperCase().replace(/\s/g,"");
-  for(let i=0;i<s.length;i++) total += (v[s[i]]<(v[s[i+1]]||0)?-v[s[i]]:v[s[i]]);
-  return total;
-}
-function intToRoman(num){
-  const map=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
-  let out="";
-  for(const [n,r] of map){while(num>=n){out+=r;num-=n}}
-  return out;
-}
-function feedback(el,ok,msg){
-  el.className="feedback "+(ok?"correct":"incorrect"); el.textContent=msg;
-}
-
-const exploreData=[
-  ["VI","5 + 1","Add because I follows V."],
-  ["XIV","10 + (5 − 1)","IV is a subtractive pair."],
-  ["XXVIII","10 + 10 + 5 + 1 + 1 + 1","Most symbols are added because smaller values follow larger values."],
-  ["XL","50 − 10","X comes before L, so subtract."],
-  ["CM","1,000 − 100","C comes before M, so subtract."],
-  ["MCM","1,000 + (1,000 − 100)","The CM pair represents 900."]
-];
-const ex=document.getElementById("exploreExamples");
-exploreData.forEach((x,i)=>{
-  const d=document.createElement("div"); d.className="activity"; d.style.margin="10px 0";
-  d.innerHTML=`<button class="btn" style="width:100%;text-align:left;background:#f7fbff" onclick="toggleExplore(${i})"><span class="roman">${x[0]}</span> <span style="float:right">Reveal ▾</span></button><div id="ex${i}" style="display:none;padding:12px 5px 0"><strong>${x[1]}</strong><br>${x[2]}</div>`;
-  ex.appendChild(d);
-});
-function toggleExplore(i){const e=document.getElementById("ex"+i);e.style.display=e.style.display==="none"?"block":"none"}
-
-const p1Data=[["LXXI","71"],["CCXCIV","294"],["DLXXXIX","589"],["MMMCXXVII","3127"]];
-const p2Data=[["78","LXXVIII"],["45","XLV"],["154","CLIV"],["872","DCCCLXXII"]];
-function makeInputs(containerId,data,prefix,romanFirst){
-  const c=document.getElementById(containerId);
-  data.forEach((q,i)=>{
-    const d=document.createElement("div");d.className="activity";d.style.margin="10px 0";
-    d.innerHTML=`<strong>${q[0]}</strong><div class="answer-row"><input id="${prefix}${i}" aria-label="Answer ${i+1}" placeholder="${romanFirst?"number":"Roman numeral"}"><button class="btn" onclick="checkInput('${prefix}${i}','${q[1]}')">Check</button></div><div id="${prefix}f${i}" class="feedback"></div>`;
-    c.appendChild(d);
-  });
-}
-makeInputs("p1",p1Data,"a",true);makeInputs("p2",p2Data,"b",false);
-function checkInput(id,ans){
-  const input=document.getElementById(id), f=document.getElementById(id+"f");
-  const ok=input.value.trim().toUpperCase().replace(/,/g,"")===ans.toUpperCase().replace(/,/g,"");
-  if(ok){feedback(f,true,"Correct!");addPoints(3)}else feedback(f,false,"Not yet. Check the symbol values and try again.");
-}
-function chooseRule(btn,ok){
-  document.querySelectorAll("#ruleChoices .choice").forEach(x=>x.classList.remove("selected"));
-  btn.classList.add("selected");const f=document.getElementById("ruleFeedback");
-  if(ok){feedback(f,true,"Correct! XL = 50 − 10 = 40.");addPoints(4)}
-  else feedback(f,false,"Look at the order: X is smaller and comes before L, so subtract.");
-}
-
-function newGame(){
-  const pairs=[["IV","4"],["IX","9"],["XL","40"],["LX","60"],["XC","90"],["CIV","104"],["DXX","520"],["MIX","1009"]];
-  let cards=[];
-  pairs.forEach(p=>{cards.push({text:p[0],kind:"roman",key:p[1]});cards.push({text:p[1],kind:"arabic",key:p[1]})});
-  cards.sort(()=>Math.random()-.5);
-  const board=document.getElementById("gameBoard");board.innerHTML="";state.gameMatches=0;
-  let first=null,lock=false;
-  cards.forEach((c)=>{
-    const b=document.createElement("button");b.className="tile";b.dataset.kind=c.kind;b.dataset.key=c.key;b.textContent=c.text;
-    b.onclick=()=>{
-      if(lock||b.classList.contains("matched")||b===first)return;
-      b.style.borderColor="#2d6cdf";
-      if(!first){first=b;return}
-      if(first.dataset.key===b.dataset.key){
-        b.classList.add("matched");first.classList.add("matched");state.gameMatches++;addPoints(2);
-        first=null;
-        if(state.gameMatches===pairs.length) feedback(document.getElementById("gameFeedback"),true,"All pairs matched! Now explain two of them aloud.");
-      }else{
-        lock=true; b.classList.add("wrong");first.classList.add("wrong");
-        setTimeout(()=>{b.classList.remove("wrong");first.classList.remove("wrong");b.style.borderColor="";first.style.borderColor="";first=null;lock=false},450);
-      }
-    };
-    board.appendChild(b);
-  });
-}
-newGame();
-
-const checkQs=[
- {q:"1. What is XIV?",opts:["14","16","19","40"],a:0},
- {q:"2. Write 45 as a Roman numeral.",opts:["VL","XLV","XXXXV","LV"],a:1},
- {q:"3. What is CM?",opts:["400","900","1,100","1,500"],a:1},
- {q:"4. Which is the standard form for 38?",opts:["XXXVIII","XXXXVIII","XXVIII","XLVIII"],a:0},
- {q:"5. Which symbol has a value of 500?",opts:["C","D","L","M"],a:1},
- {q:"6. What is MMXXVI?",opts:["2,016","2,026","2,206","2,260"],a:1}
-];
-const cq=document.getElementById("checkQuestions");
-checkQs.forEach((x,i)=>{
-  const d=document.createElement("div");d.className="activity";d.style.margin="12px 0";
-  d.innerHTML=`<strong>${x.q}</strong><div class="choice-grid" id="cq${i}">${x.opts.map((o,j)=>`<button class="choice" onclick="selectCheck(${i},${j},this)">${o}</button>`).join("")}</div><div id="cf${i}" class="feedback"></div>`;
-  cq.appendChild(d);
-});
-const selected={};
-function selectCheck(i,j,btn){
-  selected[i]=j;document.querySelectorAll("#cq"+i+" .choice").forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");
-}
-function submitCheck(){
-  let score=0;
-  checkQs.forEach((x,i)=>{
-    const f=document.getElementById("cf"+i);
-    if(selected[i]===x.a){score++;feedback(f,true,"Correct.");}else feedback(f,false,"Review this one and try again.");
-  });
-  state.points+=score*4;
-  document.getElementById("checkResult").textContent="You earned "+score+" / "+checkQs.length+" on the Check.";
-  document.getElementById("checkResult").className="feedback "+(score>=5?"correct":"incorrect");
-  updateScore();
-}
-
-function saveReflection(){
-  const v=document.getElementById("reflection").value.trim(), f=document.getElementById("reflectionFeedback");
-  if(v.length>=8){feedback(f,true,"Great explanation. Mathematical language helps show understanding.");addPoints(2)}
-  else feedback(f,false,"Add a little more: mention the smaller and larger symbols and the word “subtract.”");
-}
-function checkMasterA(){
-  const v=document.getElementById("masterA").value.replace(/,/g,"").trim(),f=document.getElementById("masterAF");
-  if(v==="1984"){feedback(f,true,"Correct! MC = 900, so MCMXXXIV? Careful: MCMLXXXIV = 1,984.");addPoints(6)}
-  else feedback(f,false,"Try grouping: M + CM + LXXX + IV.");
-}
-function checkMasterB(){
-  const v=document.getElementById("masterB").value.toUpperCase().replace(/\s/g,""),f=document.getElementById("masterBF");
-  if(v==="MMDCCXLIX"){feedback(f,true,"Correct! 2,000 + 700 + 40 + 9.");addPoints(6)}
-  else feedback(f,false,"Break 2,749 into 2,000 + 700 + 40 + 9, then convert each part.");
-}
-updateScore();
-</script>
+  <script src="script.js"></script>
 </body>
 </html>
